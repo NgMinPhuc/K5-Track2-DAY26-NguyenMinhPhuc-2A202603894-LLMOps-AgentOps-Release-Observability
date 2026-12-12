@@ -21,6 +21,8 @@ Log: [cp1-run.log](../../submission/evidence/cp1-run.log). Model: `gemini-3.5-fl
 | 3 | `d8cb918b9a1004f6488516ab94068b9f` | `research-pipeline`: `agent_run [researcher]`, rồi `agent_run [writer]` |
 | 4 | `3922ddf52da2fb549ef3c82b5242534d` | `adk-request`, score `user-feedback`=1 |
 
+Ảnh: [cp1-trace-example1](../../submission/evidence/cp1-trace-example1.png), [cp1-trace-named](../../submission/evidence/cp1-trace-named.png), [cp1-trace-pipeline](../../submission/evidence/cp1-trace-pipeline.png), [cp1-trace-score](../../submission/evidence/cp1-trace-score.png)
+
 **Vì sao Example 2 dùng `run_async()`:** `propagate_attributes` lưu tên, tag, metadata vào OTel context của luồng/coroutine hiện tại. `run_async()` chạy trong cùng coroutine nên span ADK thừa hưởng context đó. `run()` đẩy agent sang một thread khác, context không đi theo. Trong lần chạy của tôi, `fe5136d5…` (run_async) có tên và tag, còn `2ee8c62c…` (run) không có.
 
 ## 3. CP2 — Release unit và baseline
@@ -38,6 +40,8 @@ Field yếu nhất là `escalate`:
 
 - `b0a1a468ea9f41ce6e2d5b32ea671375` (T001, đơn quá hạn 2 ngày): output `escalate=true`, đúng là `false`.
 - `f0bf1a84476546fd1d6e8a0c2e3bc5d6` (T046, VIP trễ 7 ngày): output `escalate=false`, đúng là `true`.
+
+Ảnh: [cp2-langfuse-filter-v1](../../submission/evidence/cp2-langfuse-filter-v1.png), [cp2-trace-escalate-T001](../../submission/evidence/cp2-trace-escalate-T001.png), [cp2-trace-escalate-T046](../../submission/evidence/cp2-trace-escalate-T046.png)
 
 v1 không có luật escalate trong prompt nên sai theo cả hai chiều.
 
@@ -70,6 +74,8 @@ v1 không có luật escalate trong prompt nên sai theo cả hai chiều.
   - T001: v1 `42f6cff1e270b8bea4e9e444d372203e` (sai escalate) → v2 `7b7c310bcba574948d1c7014cd1d4789` (đúng).
   - T046: v1 `61fa920384077e8abd463aa22108b505` (sai escalate) → v2 `2abe9316105d785f9e0ed7e7ba9ae5bc` (đúng).
 
+Ảnh so sánh T001: [cp4-trace-v1-T001](../../submission/evidence/cp4-trace-v1-T001.png), [cp4-trace-v2-T001](../../submission/evidence/cp4-trace-v2-T001.png)
+
 ## 6. CP5 — Báo cáo sự cố hotfix
 
 **Timeline** (UTC, 2026-12-12):
@@ -90,6 +96,8 @@ v1 không có luật escalate trong prompt nên sai theo cả hai chiều.
 |---|---|---|---|---|
 | T001 | `7b7c310bcba574948d1c7014cd1d4789` | `1fe7fb1b4a71c97790aacbce90d318e1` | 1079 → 1935 ms | $0.0000909 → $0.001515 |
 | T046 | `2abe9316105d785f9e0ed7e7ba9ae5bc` | `067ed728bc8d347bc68fde902373867b` | 1047 → 1905 ms | $0.0000925 → $0.0015425 |
+
+Ảnh: [cp5-trace-hotfix-1](../../submission/evidence/cp5-trace-hotfix-1.png), [cp5-trace-hotfix-2](../../submission/evidence/cp5-trace-hotfix-2.png)
 
 Check hỏng: `p95_latency_ratio = 1.75` (≤ 1.3) và `cost_ratio = 16.77` (≤ 2.0).
 
