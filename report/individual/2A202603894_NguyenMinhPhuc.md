@@ -21,7 +21,7 @@ Log: [cp1-run.log](../../submission/evidence/cp1-run.log). Model: `gemini-3.5-fl
 | 3 | `d8cb918b9a1004f6488516ab94068b9f` | `research-pipeline`: `agent_run [researcher]`, rồi `agent_run [writer]` |
 | 4 | `3922ddf52da2fb549ef3c82b5242534d` | `adk-request`, score `user-feedback`=1 |
 
-Ảnh: [cp1-trace-example1](../../submission/evidence/cp1-trace-example1.png), [cp1-trace-named](../../submission/evidence/cp1-trace-named.png), [cp1-trace-pipeline](../../submission/evidence/cp1-trace-pipeline.png), [cp1-trace-score](../../submission/evidence/cp1-trace-score.png)
+Ảnh: [cp1-trace-example1](../../submission/evidence/cp1-trace-example1.png), [cp1-trace-named](../../submission/evidence/cp1-trace-named.png), [cp1-trace-named-metadata](../../submission/evidence/cp1-trace-named-metadata.png), [cp1-trace-named-list](../../submission/evidence/cp1-trace-named-list.png), [cp1-trace-pipeline](../../submission/evidence/cp1-trace-pipeline.png), [cp1-trace-score](../../submission/evidence/cp1-trace-score.png)
 
 **Vì sao Example 2 dùng `run_async()`:** `propagate_attributes` lưu tên, tag, metadata vào OTel context của luồng/coroutine hiện tại. `run_async()` chạy trong cùng coroutine nên span ADK thừa hưởng context đó. `run()` đẩy agent sang một thread khác, context không đi theo. Trong lần chạy của tôi, `fe5136d5…` (run_async) có tên và tag, còn `2ee8c62c…` (run) không có.
 
