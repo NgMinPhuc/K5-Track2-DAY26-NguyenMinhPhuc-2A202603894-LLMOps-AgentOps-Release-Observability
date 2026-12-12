@@ -65,7 +65,7 @@ v1 không có luật escalate trong prompt nên sai theo cả hai chiều.
 - **Đánh đổi:** prompt dài hơn làm cost ×1.41 (giới hạn 2.0) và p95 ×1.07 (giới hạn 1.3). `category` không đổi.
 - **Còn yếu:** T049 vẫn sai cả ba field và T018 vẫn sai category ở v2. `json_valid` nằm đúng sát ngưỡng 95%.
 - `paused`: `rel-d177cb0711` ([log](../../submission/evidence/cp4-release-paused.txt)). `promoted`: `rel-a30d26f5f3` ([log](../../submission/evidence/cp4-release-promoted.txt)).
-- PR check xanh: https://github.com/NgMinPhuc/K5-Track2-DAY26-NguyenMinhPhuc-2A202603894-LLMOps-AgentOps-Release-Observability/pull/1
+- PR check xanh: https://github.com/NgMinPhuc/K5-Track2-DAY26-NguyenMinhPhuc-2A202603894-LLMOps-AgentOps-Release-Observability/pull/1 ([ảnh](../../submission/evidence/cp4-pr-green.png))
 - So trace cùng ticket:
   - T001: v1 `42f6cff1e270b8bea4e9e444d372203e` (sai escalate) → v2 `7b7c310bcba574948d1c7014cd1d4789` (đúng).
   - T046: v1 `61fa920384077e8abd463aa22108b505` (sai escalate) → v2 `2abe9316105d785f9e0ed7e7ba9ae5bc` (đúng).
@@ -103,7 +103,7 @@ Check hỏng: `p95_latency_ratio = 1.75` (≤ 1.3) và `cost_ratio = 16.77` (≤
 
 **Phòng ngừa:** đổi `model` cần người duyệt thứ hai; thêm trần cost tuyệt đối mỗi ticket để cost không trôi dần qua nhiều lần phát hành; override yêu cầu hai người; CODEOWNERS cho `release/`.
 
-PR check đỏ: https://github.com/NgMinPhuc/K5-Track2-DAY26-NguyenMinhPhuc-2A202603894-LLMOps-AgentOps-Release-Observability/pull/2 (không merge).
+PR check đỏ: https://github.com/NgMinPhuc/K5-Track2-DAY26-NguyenMinhPhuc-2A202603894-LLMOps-AgentOps-Release-Observability/pull/2 (không merge, [ảnh](../../submission/evidence/cp5-pr-red.png)).
 
 ## 7. Bonus
 
@@ -122,8 +122,8 @@ PR check đỏ: https://github.com/NgMinPhuc/K5-Track2-DAY26-NguyenMinhPhuc-2A20
 
 ## 9. Tự đánh giá
 
-- Điểm tự chấm:
-- Điều học được nhiều nhất:
+- Điểm tự chấm (dự kiến, coach quyết định): C2–C5 đã đủ code, report, audit và PR; C1 và phần ảnh trace của C2, C4 phụ thuộc ảnh Langfuse. Bonus B1, B2 đã làm.
+- Điều học được nhiều nhất: gate phải so cả chất lượng lẫn cost/latency với baseline. Hotfix của tôi tăng score từ 81.7% lên 90.0% nhưng cost gấp 16.77 lần, ngưỡng tuyệt đối về chất lượng không chặn được.
 
 ## 10. Tài liệu tham khảo
 
