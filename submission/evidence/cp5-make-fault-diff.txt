@@ -1,0 +1,8 @@
+2026-12-12T16:18:36Z
+Đã tạo release/bundles/v3-hotfix.yaml từ production v2.
+Commit message của đồng nghiệp: "Nâng model để tăng chất lượng phân loại"  ->  digest sha256:38a012757ebbedf5
+v2.yaml sha256:2ec9cd9efc8e6c43  vs  v3-hotfix.yaml sha256:38a012757ebbedf5
+Trường pinned khác nhau: ['model']
+  model:
+    - "logix-mini"
+    + "logix-pro"

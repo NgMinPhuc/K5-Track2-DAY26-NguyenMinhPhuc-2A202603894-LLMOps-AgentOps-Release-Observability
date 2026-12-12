@@ -1,0 +1,4 @@
+2026-12-12T16:19:31Z
+v3-hotfix.yaml [sha256:38a012757ebbedf5] dataset ds-067ad5afb7
+  n=20 (chấm 20, coverage 100.0%) | score 90.0% [cat 90.0%, pri 85.0%, esc 95.0%] | json_valid 95.0% | tool_err 0.0% | p95 2004 ms | cost/item $0.001509
+  report: /Users/blake/Documents/AI/Day26/K5-Track2-DAY26-NguyenMinhPhuc-2A202603894-LLMOps-AgentOps-Release-Observability/submission/reports/eval-v3-hotfix-38a01275.json
